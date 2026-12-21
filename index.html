@@ -1,0 +1,1694 @@
+<!-- =====================================================================
+     DOCUMENT SETUP AND PAGE INFORMATION
+     This file holds the portfolio content and reusable dialog markup.
+     - styles.css     = colors, layout, responsive styles, and effects
+     - script.js      = Hero profile image toggle and reveal
+     - sections.js    = achievement, skills, project, contact, and image features
+     - navigation.js  = switching between the main website sections
+     - motion.js      = section reveals and the Hero entrance
+     Keep IDs, classes, and data-* hooks in sync with the CSS and JavaScript.
+     ===================================================================== -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal developer portfolio of John Ezekiel M. Yorong, an AI Engineer &amp; Software Engineer and second-year BSIT student at Polytechnic University of the Philippines - San Pedro Campus. Explore featured AI and intelligent-systems projects, skills, achievements, and CIEL, an original AI assistant character.">
+  <meta name="author" content="John Ezekiel M. Yorong">
+  <title>CIEL Portfolio | John Ezekiel M. Yorong - AI Engineer &amp; Software Engineer</title>
+  <!-- Favicon: Rimuru icon (local). Not used as page decoration. -->
+  <link rel="icon" href="Assets/Icons/rimuru.ico" type="image/x-icon" sizes="any">
+  <link rel="preload" as="image" href="Assets/Logo/zk%20logo.png">
+  <link rel="preload" as="image" href="Assets/Profile%20Images/Profile.png" fetchpriority="high">
+  <link rel="preload" as="image" href="Assets/Profile%20Images/Profile-Rimuru.png">
+  <link rel="preload" as="image" href="Assets/Profile%20Images/me.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reducedMotion && !sessionStorage.getItem("zelycx-intro-seen")) {
+          document.documentElement.classList.add("has-site-loader");
+          sessionStorage.setItem("zelycx-intro-seen", "true");
+        }
+      } catch (error) { /* Storage can be unavailable; the site still renders normally. */ }
+    }());
+  </script>
+  <!-- Hero profile image toggle and pointer reveal. -->
+  <script src="script.js" defer></script>
+<!-- Project, skill, achievement, contact-background, and lightbox features; no dependency. -->
+  <script src="sections.js" defer></script>
+  <!-- The first-visit loader uses the transparent center of the existing logo. -->
+  <script src="loading.js" defer></script>
+  <!-- Restrained motion system (no library, no extra loop); respects prefers-reduced-motion. -->
+  <script type="module" src="motion.js"></script>
+  <!-- Single-section views; preserves existing DOM/interactions and hash history. -->
+  <script src="navigation.js" defer></script>
+</head>
+<body>
+  <!-- Skip to main content link for keyboard and screen reader users -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="site-loader" id="site-loader" aria-label="Zelycx Technologies loading" aria-hidden="true">
+    <svg class="site-loader__veil" id="site-loader-veil" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+      <defs>
+        <mask id="site-loader-portal-mask" maskUnits="userSpaceOnUse">
+          <rect id="site-loader-mask-base" x="0" y="0" width="100%" height="100%" fill="white"></rect>
+          <circle id="site-loader-portal" cx="50%" cy="50%" r="0" fill="black"></circle>
+        </mask>
+      </defs>
+      <rect class="site-loader__black" x="0" y="0" width="100%" height="100%" fill="#020306" mask="url(#site-loader-portal-mask)"></rect>
+    </svg>
+    <div class="site-loader__content">
+      <img class="site-loader__logo" src="Assets/Logo/zk logo.png" alt="" width="1536" height="1024" fetchpriority="high">
+      <p class="site-loader__brand">Zelycx Technologies</p>
+      <div class="site-loader__track" role="progressbar" aria-label="Preparing the portfolio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <span class="site-loader__progress"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== WEBSITE HEADER ===================== -->
+<!-- WEBSITE HEADER
+     Edit the navigation links here. Each hash must match a main section ID.
+     navigation.js uses these links to switch sections and update browser history.
+     Keep id="site-header" and id="site-nav". -->
+  <header class="site-header" id="site-header">
+    <div class="site-header__inner">
+
+      <!-- Primary navigation links; navigation.js handles section changes. -->
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul class="site-nav__list">
+          <li class="site-nav__item"><a class="site-nav__link" href="#home">Home</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#about">About</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#projects">Projects</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#skills">Skills</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="#achievements">Achievements</a></li>
+
+          <li class="site-nav__item"><a class="site-nav__link" href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ===================== MAIN CONTENT ===================== -->
+  <main class="site-main" id="main-content" tabindex="-1">
+
+    <!-- ==================================================================
+     COPY-AND-EDIT PATTERNS (this comment is not shown on the website)
+     Simple English guide. Everything below is inside an HTML comment,
+     so it never appears to visitors. Copy a complete pattern, paste it
+     in the right place, change only the text, image path, links, and ID.
+
+      Full examples are in the relevant sections below. Project category and
+      featured-card settings also live in sections.js. Background image paths
+      and responsive styles live in styles.css.
+     ================================================================== -->
+
+    <!-- ==========================================
+         HOME SECTION
+         Hero introduction, profile image, CV links, and social links.
+    ========================================== -->
+<!-- HERO
+     Clean single-column introduction: rotating professional title, introduction, calls to action.
+     Edit your name, title, intro, and CTA links in hero__content.
+     The CIEL character display has been removed from the Hero. -->
+    <section class="hero section main-section" id="hero" aria-labelledby="hero-heading">
+      <div class="hero__content">
+        <p class="hero__eyebrow">AVAILABLE FOR WORK</p>
+        <h1 class="hero__title" id="hero-heading"><span class="hero__title-current" id="hero-title-current" aria-live="polite" aria-atomic="true">AI Engineer &amp; Software Engineer</span></h1>
+        <p class="hero__intro">
+          Hello, I'm a second-year Information Technology student at the Polytechnic University of the Philippines, passionate about building software that solves real problems. Through hands-on projects and hackathons, I've explored AI engineering, software development, web and mobile apps, and creative technology. I enjoy turning ideas into working products and taking on challenges beyond the classroom.
+        </p>
+
+        <!-- Three concise skill highlights; no numeric ranking. -->
+        <ul class="hero__expertise" aria-label="Technical highlights">
+          <li>Python</li>
+          <li>PyTorch</li>
+          <li>SQL</li>
+        </ul>
+
+        <!-- Interactive profile image. Default profile.png; click toggles profile-rimuru.png and back. -->
+        <button
+          type="button"
+          class="hero__profile-toggle"
+          id="profile-toggle"
+          aria-pressed="false"
+          aria-label="Show alternate profile image"
+          aria-busy="false"
+        >
+          <!-- Both existing portraits share one aligned square; script.js reveals between them. -->
+          <span class="hero__profile-stack" id="profile-stack">
+            <img
+              class="hero__profile-image is-current"
+              id="profile-image"
+              src="Assets/Profile Images/Profile.png"
+              alt="Portrait of John Ezekiel M. Yorong"
+              width="1254"
+              height="1254"
+              loading="eager"
+              decoding="async"
+            >
+            <img
+              class="hero__profile-image hero__profile-rimuru is-alternate"
+              id="profile-rimuru"
+              src="Assets/Profile Images/Profile-Rimuru.png"
+              alt=""
+              aria-hidden="true"
+              width="1254"
+              height="1254"
+              loading="eager"
+              decoding="async"
+            >
+          </span>
+        </button>
+
+        <div class="hero__actions">
+          <a class="button button--primary" href="#projects">Explore My Projects</a>
+          <button class="button button--secondary" type="button" data-cv-preview-open aria-haspopup="dialog" aria-controls="cv-preview">Check CV</button>
+          <a class="button button--secondary" href="Assets/CV/John_Ezekiel_M_Yorong_CV.pdf" download="John_Ezekiel_M_Yorong_CV.pdf">Download CV</a>
+        </div>
+
+        <!-- Existing contact/social destinations only; icons reuse current local assets. -->
+        <ul class="hero__social" aria-label="Contact and social profiles">
+          <li>
+            <a class="hero__social-link" href="https://github.com/Zelycx" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+              <img src="Assets/Icons/github.ico" alt="" aria-hidden="true" width="24" height="24" loading="lazy" decoding="async">
+              <span class="hero__social-name">GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a class="hero__social-link" href="https://www.linkedin.com/in/john-ezekiel-yorong-680316404/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+              <img src="Assets/Icons/linkedin.ico" alt="" aria-hidden="true" width="24" height="24" loading="lazy" decoding="async">
+              <span class="hero__social-name">LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a class="hero__social-link" href="https://g.dev/johnezekiel" target="_blank" rel="noopener noreferrer" aria-label="Google Developer profile">
+              <img src="Assets/Icons/googledev.ico" alt="" aria-hidden="true" width="24" height="24" loading="lazy" decoding="async">
+              <span class="hero__social-name">Google Developer</span>
+            </a>
+          </li>
+          <li>
+            <a class="hero__social-link" href="mailto:ezekielmores084@gmail.com" aria-label="Send email to ezekielmores084@gmail.com">
+              <img src="Assets/Icons/gmail.ico" alt="" aria-hidden="true" width="24" height="24" loading="lazy" decoding="async">
+              <span class="hero__social-name">Email</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         ABOUT SECTION
+         Biography, approach, expertise, statistics, and additional information.
+    ========================================== -->
+<!-- ABOUT ME
+     Personal information: biography, education, interests, philosophy, career goals.
+     Edit your name, bio, school, and goals inside about__grid. Keep id="about". -->
+    <section class="about section main-section" id="about" aria-labelledby="about-heading">
+      <section class="about-brand" aria-labelledby="about-brand-heading">
+        <img class="about-brand__logo" src="Assets/Logo/zk logo.png" alt="Zelycx Technologies logo" width="1536" height="1024" loading="lazy" decoding="async">
+        <div class="about-brand__stage">
+          <h2 class="about-brand__wordmark" id="about-brand-heading" aria-label="Zelycx">ZELYCX</h2>
+          <img class="about-brand__portrait" src="Assets/Profile Images/me.png" alt="John Ezekiel Yorong, portrait" width="1733" height="907" loading="lazy" decoding="async">
+        </div>
+        <blockquote class="about-brand__quote">
+          <p>“Stay afraid, but do it anyway. What's important is the action. You don't have to wait to be confident. Just do it and eventually the confidence will follow.”</p>
+          <cite>— Carrie Fisher</cite>
+        </blockquote>
+      </section>
+      <header class="section__header">
+        <p class="section__eyebrow">About</p>
+        <h2 class="section__heading" id="about-heading">About Me</h2>
+        <p class="section__intro">
+          A builder's perspective shaped by hands-on projects, competitions, and a steady curiosity for how useful software comes together.
+        </p>
+      </header>
+
+      <div class="about__grid">
+
+        <!-- A. Who I Am: natural continuation of Hero, not a word-for-word repeat. -->
+        <section class="about__block about__section about__who" aria-labelledby="about-who-heading">
+          <h3 class="about__block-title" id="about-who-heading">Who I Am</h3>
+          <p>
+            I'm John Ezekiel M. Yorong, studying BSIT at the Polytechnic University of the Philippines - San Pedro Campus. Coursework gives me a foundation; hands-on projects, hackathons, and programming competitions are where I learn to take rough ideas into working software. Those challenges have let me explore AI systems, mobile and web applications, backend design, and games, including collaborating with teammates I had just met. I want to grow into an engineer who makes sound technical choices and builds products people can rely on.
+          </p>
+
+          <!-- Horizontal chapter track: touch, keyboard, and scroll choose the active story. -->
+          <div class="about__bio">
+            <h4 class="about__block-title">Biography</h4>
+            <div class="timeline-scroll" role="region" aria-label="Biography chapters" tabindex="0">
+              <svg class="timeline__route" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+                <path class="timeline__route-base"></path>
+                <path class="timeline__route-progress"></path>
+              </svg>
+              <ol class="timeline">
+                <li class="timeline__item is-active">
+                  <svg class="timeline__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6 14.9 8l6.9.7-5.2 4.6 1.5 6.8-6.1-3.6-6.1 3.6 1.5-6.8-5.2-4.6 6.9-.7L12 1.6Z"></path></svg>
+                  <div class="timeline__content">
+                    <h5 class="timeline__heading" aria-current="step">Early Development</h5>
+                    <p class="timeline__text">During Grade 11 and Grade 12, I started developing software and working on laboratory projects. I also completed more than 30 small paid laboratory-related software projects for students at my school.</p>
+                  </div>
+                </li>
+                <li class="timeline__item">
+                  <svg class="timeline__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6 14.9 8l6.9.7-5.2 4.6 1.5 6.8-6.1-3.6-6.1 3.6 1.5-6.8-5.2-4.6 6.9-.7L12 1.6Z"></path></svg>
+                  <div class="timeline__content">
+                    <h5 class="timeline__heading">College and Early Experience</h5>
+                    <p class="timeline__text">During my first year at PUP, I continued learning through academic programming exercises, software projects, and my first hackathon experiences.</p>
+                  </div>
+                </li>
+                <li class="timeline__item">
+                  <svg class="timeline__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6 14.9 8l6.9.7-5.2 4.6 1.5 6.8-6.1-3.6-6.1 3.6 1.5-6.8-5.2-4.6 6.9-.7L12 1.6Z"></path></svg>
+                  <div class="timeline__content">
+                    <h5 class="timeline__heading">Freelance and Collaboration</h5>
+                    <p class="timeline__text">I expanded into freelance client projects and larger software applications. I gained experience working independently and collaborating with unfamiliar teammates during competitions.</p>
+                  </div>
+                </li>
+                <li class="timeline__item">
+                  <svg class="timeline__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.6 14.9 8l6.9.7-5.2 4.6 1.5 6.8-6.1-3.6-6.1 3.6 1.5-6.8-5.2-4.6 6.9-.7L12 1.6Z"></path></svg>
+                  <div class="timeline__content">
+                    <h5 class="timeline__heading">Current Development</h5>
+                    <p class="timeline__text">I now focus on AI-powered applications, hybrid and local AI, cross-platform systems, Android development, software architecture, and interactive experiences.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <!-- B. My Approach: reuses existing development mindset content. -->
+        <section class="about__block about__section about__approach" aria-labelledby="about-approach-heading">
+          <h3 class="about__block-title" id="about-approach-heading">My Approach</h3>
+          <p>I approach software engineering by building practical solutions instead of unnecessary features, working independently and with unfamiliar teammates, and turning complex ideas into systems that solve actual user problems.</p>
+          <ul class="about__list">
+            <li class="about__list-item">Separate AI suggestions from user decisions.</li>
+            <li class="about__list-item">Respect user privacy and use AI responsibly.</li>
+            <li class="about__list-item">Favor offline-first and local-first design where appropriate.</li>
+            <li class="about__list-item">Make technology understandable and accessible.</li>
+            <li class="about__list-item">Strengthen clear software architecture and engineering fundamentals.</li>
+          </ul>
+        </section>
+
+        <!-- C. Specialization / Areas of Expertise: Python, PyTorch, SQL remain first. -->
+        <section class="about__block about__section about__specialization" aria-labelledby="about-specialization-heading">
+          <h3 class="about__block-title" id="about-specialization-heading">Specialization / Areas of Expertise</h3>
+          <ul class="specialization-list">
+            <li><strong>Python</strong></li>
+            <li><strong>PyTorch</strong></li>
+            <li><strong>SQL</strong></li>
+            <li>Artificial Intelligence and Machine Learning</li>
+            <li>Large Language Model Integration</li>
+            <li>AI Application Development</li>
+            <li>FastAPI</li>
+            <li>Android Development</li>
+            <li>Web Development</li>
+            <li>Game Development</li>
+            <li>Software Architecture and System Design</li>
+          </ul>
+          <p class="about__note">Full category-by-category skills are listed in the <a href="#skills">Skills &amp; Technologies</a> section. No proficiency levels are inferred.</p>
+        </section>
+
+        <!-- D. Portfolio Statistics: counts derive from current rendered/listed source data. -->
+        <section class="about__block about__section about__stats-section" aria-labelledby="about-stats-heading">
+          <h3 class="about__block-title" id="about-stats-heading">Portfolio Statistics</h3>
+          <div class="about-stats-layout">
+            <dl class="about-stats">
+              <div class="about-stat">
+                <dt>Projects</dt>
+                <dd><strong>16</strong></dd>
+              </div>
+              <div class="about-stat">
+                <dt>Hackathon podiums</dt>
+                <dd><strong>3</strong></dd>
+              </div>
+            </dl>
+            <section class="github-contributions" aria-labelledby="github-contributions-heading" aria-busy="true">
+              <div class="github-contributions__header">
+                <h4 id="github-contributions-heading">GitHub Contributions</h4>
+                <p id="github-contributions-total" class="github-contributions__total"></p>
+              </div>
+              <p id="github-contributions-status" class="github-contributions__status" role="status" aria-live="polite">Loading public contribution activity…</p>
+              <a id="github-contributions-link" class="github-contributions__link" href="https://github.com/Zelycx" target="_blank" rel="noopener noreferrer" aria-label="Open Zelycx's GitHub profile">
+                <div class="github-contributions__scroll" id="github-contributions-scroll" tabindex="0" hidden>
+                  <div class="github-contributions__months" id="github-contributions-months" aria-hidden="true"></div>
+                  <div class="github-contributions__calendar-row">
+                    <div class="github-contributions__weekdays" aria-hidden="true">
+                      <span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span>
+                    </div>
+                    <div class="github-contributions__grid" id="github-contributions-grid" role="img" aria-label="Daily GitHub contribution activity for Zelycx"></div>
+                  </div>
+                  <div class="github-contributions__legend" aria-hidden="true">
+                    <span>Less</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>More</span>
+                  </div>
+                </div>
+              </a>
+              <p id="github-contributions-error" class="github-contributions__error" hidden></p>
+            </section>
+          </div>
+          <div class="about__actions">
+            <a class="button button--primary" href="#projects">View Projects</a>
+            <a class="button button--secondary" href="#achievements">View Achievements</a>
+          </div>
+        </section>
+
+        <!-- E. Additional About Information: existing facts only; no invented details. -->
+        <section class="about__block about__section about__additional" aria-labelledby="about-additional-heading">
+          <h3 class="about__block-title" id="about-additional-heading">Additional About Information</h3>
+          <div class="about__additional-grid">
+
+            <!-- Education facts remain visible as part of the About content. -->
+            <article class="about__block about__details about__education">
+              <h4 class="about__summary">
+                <svg class="about__summary-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M22 10 12 5 2 10l10 5 10-5z"></path>
+                  <path d="M6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"></path>
+                  <path d="M22 10v6"></path>
+                </svg>
+                <span class="about__block-title about__summary-title">Education</span>
+              </h4>
+              <div class="about__details-content">
+                <ul class="about__list">
+                  <li class="about__list-item">
+                    Bachelor of Science in Information Technology (BSIT), Polytechnic University of the Philippines - San Pedro Campus.
+                  </li>
+                  <li class="about__list-item">Second-year student.</li>
+                  <li class="about__list-item">Academic Year 2026&ndash;2027.</li>
+                  <li class="about__list-item"><strong>President's Lister &mdash; First-Year GWA: 1.36 (A.Y. 2025&ndash;2026).</strong></li>
+                  <li class="about__list-item">
+                    Previous ICT education at Lyceum of Alabang; Grade 12, ICT strand, Irijah.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Technical interests container renamed Tech Interests; existing content preserved. -->
+            <article class="about__block about__details about__interests">
+              <h4 class="about__summary">
+                <svg class="about__summary-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <rect x="4" y="4" width="16" height="16" rx="2"></rect>
+                  <rect x="9" y="9" width="6" height="6"></rect>
+                  <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"></path>
+                </svg>
+                <span class="about__block-title about__summary-title">Tech Interests</span>
+              </h4>
+              <div class="about__details-content">
+                <ul class="about__list">
+                  <li class="about__list-item">Agentic AI and AI-powered applications.</li>
+                  <li class="about__list-item">Hybrid AI and local inference.</li>
+                  <li class="about__list-item">Large language model integration.</li>
+                  <li class="about__list-item">AI-assisted productivity tools.</li>
+                  <li class="about__list-item">Mobile and web application development.</li>
+                  <li class="about__list-item">Backend development and databases.</li>
+                  <li class="about__list-item">Game development and interactive systems.</li>
+                  <li class="about__list-item">Software architecture and system design.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Development philosophy remains visible with the other About facts. -->
+            <article class="about__block about__details about__philosophy">
+              <h4 class="about__summary">
+                <svg class="about__summary-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                <span class="about__block-title about__summary-title">Development Philosophy</span>
+              </h4>
+              <div class="about__details-content">
+                <ul class="about__list">
+                  <li class="about__list-item">Build practical solutions instead of unnecessary features.</li>
+                  <li class="about__list-item">Respect user privacy and use AI responsibly.</li>
+                  <li class="about__list-item">Favor offline-first and local-first design where appropriate.</li>
+                  <li class="about__list-item">Keep a clear separation between AI suggestions and user decisions.</li>
+                  <li class="about__list-item">Make technology understandable and accessible.</li>
+                  <li class="about__list-item">Build systems that solve actual user problems.</li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Career goals remain visible with the other About facts. -->
+            <article class="about__block about__details about__goals">
+              <h4 class="about__summary">
+                <svg class="about__summary-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <circle cx="12" cy="12" r="1"></circle>
+                </svg>
+                <span class="about__block-title about__summary-title">Career Goals</span>
+              </h4>
+              <div class="about__details-content">
+                <p class="about__block-content">
+                  My goal is to continue growing as an AI engineer and software engineer, develop production-quality intelligent systems, strengthen my software engineering fundamentals, and contribute to meaningful technology projects.
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </div>
+
+    </section>
+
+    <!-- ==========================================
+         PROJECTS SECTION
+         Featured projects and the expandable Other Projects collection.
+    ========================================== -->
+<!-- FEATURED AI & INTELLIGENT SYSTEMS
+     Project filters and the three featured project cards.
+     Project filters are buttons; keep data-action="filter-projects" and data-filter. Keep id="projects". -->
+    <section class="projects section main-section" id="projects" aria-labelledby="projects-heading">
+
+    <!-- ==============================================================
+         B) NEW FEATURED PROJECT (comments only; not shown on the website)
+
+         The featured area is reserved for the three main projects.
+         Copy ONE complete featured <article class="project-card"> below,
+         paste it inside the grid id="projects-grid", give it a UNIQUE id,
+         and update image + title + text + links. Keep the
+         .project-card__preview + .project-card__details structure.
+         Featured cards use class="project-card" (NOT project-card--compact).
+
+    <article class="project-card" id="project-featured-example">
+      <div class="project-card__preview">
+        (optional image; delete this div block if you have none)
+        <div class="project-card__image">
+          <img class="project-card__img" src="Assets/Project Images/your-image.png" alt="What the screenshot shows" width="560" height="320" loading="lazy" decoding="async">
+        </div>
+        <h3 class="project-card__title">Project Name</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Category</p>
+          <p class="project-card__status"><span class="project-card__label">Status:</span> Ongoing development.</p>
+          <p class="project-card__description">Short description.</p>
+          <p class="project-card__subtitle">Features and work</p>
+          <ul class="project-card__features"><li>Feature</li></ul>
+          <p class="project-card__subtitle">Technical stack</p>
+          <ul class="project-card__tags"><li class="project-card__tag">Technology</li></ul>
+          <div class="project-card__actions"><ul class="project-card__links"><li><a class="project-card__link" href="https://example.com" target="_blank" rel="noopener noreferrer">GitHub repository</a></li></ul></div>
+        </div>
+      </details>
+    </article>
+         ============================================================== -->
+
+      <!-- FEATURED PROJECTS
+           The featured cards are selected by ID in sections.js. -->
+      <header class="section__header">
+        <p class="section__eyebrow">Projects</p>
+        <h2 class="section__heading" id="projects-heading">Featured AI &amp; Intelligent Systems</h2>
+        <p class="section__intro">My three strongest projects for my positioning as an AI Engineer and Software Engineer.</p>
+      </header>
+
+      <div class="projects__grid" id="projects-grid">
+
+        <!-- Featured project 1: CIEL: Your Safe Space. (Copy an <article class="project-card"> to add another featured project.) -->
+        <article class="project-card project-card--featured" id="project-ciel-your-safe-space">
+      <div class="project-card__preview">
+        <h3 class="project-card__title">CIEL: Your Safe Space</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">AI Applications / Android Development</p>
+                      
+                      <p class="project-card__status"><span class="project-card__label">Status:</span> Ongoing development.</p>
+                      <p class="project-card__description">
+                        An offline-first Christian companion designed to help church members, young people, and people exploring Christianity understand faith-related questions in a private and approachable environment.
+                      </p>
+                      <p class="project-card__subtitle">Features and work</p>
+                      <ul class="project-card__features">
+                        <li>Android application built with Kotlin.</li>
+                        <li>Bundled Berean Standard Bible content.</li>
+                        <li>Bible reading, searching, and verse exploration.</li>
+                        <li>AI-assisted faith questions.</li>
+                        <li>Optional Groq-powered online AI.</li>
+                        <li>Optional local Qwen3 0.6B inference through LiteRT.</li>
+                        <li>Reading progress and bookmarks using Room.</li>
+                        <li>Private reflection and journaling features.</li>
+                        <li>Reading reminders, reading plans, and prayer lists.</li>
+                        <li>Supporting faith-related learning and ministry resources.</li>
+                      </ul>
+                      <p class="project-card__subtitle">Technical stack</p>
+                      <ul class="project-card__tags">
+                        <li class="project-card__tag">Kotlin</li>
+                        <li class="project-card__tag">Android</li>
+                        <li class="project-card__tag">Room</li>
+                        <li class="project-card__tag">LiteRT</li>
+                        <li class="project-card__tag">Groq API</li>
+                        <li class="project-card__tag">Local AI inference</li>
+                        <li class="project-card__tag">JSON</li>
+                      </ul>
+                      <p class="project-card__context">
+                        Originally developed for #HACKLaguna 2026, where it received 1st Runner-Up. The project continued beyond the competition.
+                      </p>
+                      <div class="project-card__actions"><ul class="project-card__links">
+                          <li><a class="project-card__link project-card__link--github" href="https://github.com/Zelycx/CIEL-HACKLaguna-2026" target="_blank" rel="noopener noreferrer">GitHub repository</a></li></ul></div>
+        </div>
+      </details>
+</article>
+
+        <!-- Featured project 2: Overseer -->
+        <article class="project-card" id="project-overseer">
+      <div class="project-card__preview">
+        <h3 class="project-card__title">Overseer</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Agentic AI / Productivity / Cross-platform Development</p>
+                      
+                      <p class="project-card__status"><span class="project-card__label">Status:</span> Active development.</p>
+                      <p class="project-card__description">
+                        An AI-powered productivity and learning companion designed to help students organize their schedules, tasks, learning materials, and academic activities while maintaining control over their data and AI usage.
+                      </p>
+                      <p class="project-card__subtitle">Features and architecture</p>
+                      <ul class="project-card__features">
+                        <li>Android application using Jetpack Compose.</li>
+                        <li>Web application using React, TypeScript, and Vite.</li>
+                        <li>iOS application using SwiftUI.</li>
+                        <li>Local-first task and schedule management.</li>
+                        <li>Offline, hybrid, and online AI operating modes.</li>
+                        <li>Firebase AI Logic integration.</li>
+                        <li>Automatic, local-only, and cloud-only inference routing.</li>
+                        <li>Persistent assistant conversation history.</li>
+                        <li>Per-account AI privacy preferences.</li>
+                        <li>AI-assisted organization and productivity workflows.</li>
+                        <li>Gmail, Calendar, and Classroom integration work through OAuth is in development.</li>
+                      </ul>
+                      <p class="project-card__context">
+                        Firebase Hybrid AI Hackathon participant.
+                      </p>
+                      <p class="project-card__subtitle">Technical stack</p>
+                      <ul class="project-card__tags">
+                        <li class="project-card__tag">Kotlin</li>
+                        <li class="project-card__tag">Jetpack Compose</li>
+                        <li class="project-card__tag">SwiftUI</li>
+                        <li class="project-card__tag">React</li>
+                        <li class="project-card__tag">TypeScript</li>
+                        <li class="project-card__tag">Vite</li>
+                        <li class="project-card__tag">Firebase</li>
+                        <li class="project-card__tag">Firebase AI Logic</li>
+                        <li class="project-card__tag">Google OAuth</li>
+                      </ul>
+                      <div class="project-card__actions"><ul class="project-card__links">
+                          <li><a class="project-card__link project-card__link--github" href="https://github.com/Zelycx/Overseer" target="_blank" rel="noopener noreferrer">GitHub repository</a></li></ul></div>
+        </div>
+      </details>
+</article>
+
+        <!-- Featured project 3: PayPal Finance Assistant -->
+        <article class="project-card" id="project-paypal-finance-assistant">
+      <div class="project-card__preview">
+        <h3 class="project-card__title">PayPal Finance Assistant</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">AI Applications / Financial Technology / Android Development</p>
+                      
+                      <p class="project-card__status"><span class="project-card__label">Status:</span> Hackathon prototype.</p>
+                      <p class="project-card__description">
+                        An AI-powered financial assistant that explores how users can understand shopping information and review financial activity through an approachable mobile interface.
+                      </p>
+                      <p class="project-card__subtitle">Implemented and explored functionality</p>
+                      <ul class="project-card__features">
+                        <li>Android client application.</li>
+                        <li>FastAPI backend developed collaboratively.</li>
+                        <li>Guest sessions.</li>
+                        <li>Image upload and vision-based analysis of shopping screenshots.</li>
+                        <li>Extraction of product names, prices, quantities, currencies, and totals.</li>
+                        <li>Identification of potentially relevant shopping information.</li>
+                        <li>PayPal Sandbox wallet and balance access.</li>
+                        <li>Transaction history retrieval covering the supported 30-day period.</li>
+                        <li>AI-assisted financial explanations and shopping analysis.</li>
+                      </ul>
+                      <p class="project-card__subtitle">Technical stack</p>
+                      <ul class="project-card__tags">
+                        <li class="project-card__tag">Kotlin/Android</li>
+                        <li class="project-card__tag">FastAPI</li>
+                        <li class="project-card__tag">Groq API</li>
+                        <li class="project-card__tag">Vision-language model integration</li>
+                        <li class="project-card__tag">PayPal Sandbox</li>
+                      </ul>
+                      <p class="project-card__context">
+                        Role: Android application and client-side development, working with a teammate responsible for backend development. PayPal AI Hackathon participant. The prototype uses PayPal Sandbox to demonstrate wallet access, balances, and transaction history. It does not process real PayPal payments. </p>
+                      <div class="project-card__actions"><ul class="project-card__links">
+                          <li><a class="project-card__link project-card__link--github" href="https://github.com/Zelycx/PayPal-Hackathon" target="_blank" rel="noopener noreferrer">GitHub repository</a></li></ul></div>
+        </div>
+      </details>
+</article>
+
+      </div>
+
+      <!-- OTHER PROJECTS
+           Project cards are grouped by type; category filters use sections.js. -->
+<!-- OTHER PROJECTS & SOFTWARE ENGINEERING
+     Additional projects grouped into subsections. Keep id="other-projects". -->
+    <!-- PROJECT CARDS
+         Each <article class="project-card project-card--compact"> is one project.
+         Grouped into subsections. Copy an article to add another project, and keep every project in only one group.
+         Update title, description, category, status, features, technologies, images, and links inside it. -->
+    <section class="other-projects" id="other-projects" aria-labelledby="other-projects-heading">
+      <details class="other-projects__details">
+        <summary class="other-projects__toggle">
+          <span class="other-projects__toggle-text">Show Other Projects</span>
+          <svg class="other-projects__toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
+        </summary>
+
+        <h2 class="other-projects__heading" id="other-projects-heading">Other Projects &amp; Software Engineering</h2>
+        <p class="other-projects__intro">The three featured projects above are not the entirety of the portfolio. Additional web, mobile, game, desktop, team, and freelance work, organized by category.</p>
+        <!-- These controls filter only the Other Projects collection below. -->
+        <div class="project-filters" role="group" aria-label="Filter other projects by category">
+          <button type="button" class="filter-button" data-action="filter-projects" data-filter="all" data-category="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-button" data-action="filter-projects" data-filter="agentic-ai" data-category="agentic-ai" aria-pressed="false">Agentic AI</button>
+          <button type="button" class="filter-button" data-action="filter-projects" data-filter="ai-applications" data-category="ai-applications" aria-pressed="false">AI Applications</button>
+          <button type="button" class="filter-button" data-action="filter-projects" data-filter="web-development" data-category="web-development" aria-pressed="false">Web Development</button>
+          <button type="button" class="filter-button" data-action="filter-projects" data-filter="mobile-development" data-category="mobile-development" aria-pressed="false">Mobile Development</button>
+        </div>
+        <p class="projects-filter-status" id="projects-filter-status" role="status" aria-live="polite" hidden></p>
+
+    <!-- ==============================================================
+         COPY-AND-EDIT PATTERNS (comments only; not shown on the website)
+
+         A) NEW REGULAR PROJECT — copy this, paste it inside a subsection,
+            change the text, give it a UNIQUE id, and update image + links.
+            (A real image is optional; if you have none, delete the
+            <div class="project-card__image"> block entirely.)
+
+    <article class="project-card project-card--compact" id="project-new-project">
+      <div class="project-card__preview">
+        <div class="project-card__image">
+          <img
+            class="project-card__img"
+            src="Assets/Project Images/your-image.png"
+            alt="Description of the project screenshot"
+            width="560"
+            height="320"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+        <h3 class="project-card__title">Project Name</h3>
+      </div>
+
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Project Category</p>
+
+          <p class="project-card__description">
+            Write a short description of the project here.
+          </p>
+
+          <ul class="project-card__features">
+            <li>First feature</li>
+            <li>Second feature</li>
+          </ul>
+
+          <ul class="project-card__tags">
+            <li class="project-card__tag">Technology One</li>
+            <li class="project-card__tag">Technology Two</li>
+          </ul>
+
+          <ul class="project-card__links">
+            <li>
+              <a href="https://example.com" target="_blank" rel="noopener noreferrer">
+                Project link
+              </a>
+            </li>
+          </ul>
+        </div>
+      </details>
+    </article>
+
+         NOTE: every project id must be UNIQUE. When adding an image, update
+         its src path and alt text. Use the correct link destination.
+         (For a featured AI project, copy a <article class="project-card">
+         in the Featured AI section instead.)
+
+         These are plain HTML; no template system or JavaScript is used.
+         ============================================================== -->
+        <!-- 1. Interactive Web Development -->
+        <section class="project-subsection" aria-labelledby="subsection-web">
+          <h3 class="project-subsection__heading" id="subsection-web">Interactive Web Development</h3>
+          <div class="other-projects__grid">
+
+            <!-- QueenBee -->
+            <article class="project-card project-card--compact" id="project-queenbee">
+      <div class="project-card__preview">
+        <div class="project-card__image">
+                <img class="project-card__img" src="Assets/Project Images/code-n-canvas.jpg" alt="QueenBee interactive storytelling web experience screenshot" width="320" height="320" loading="lazy" decoding="async">
+              </div>
+        <h3 class="project-card__title">QueenBee</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Web Development / Interactive Storytelling</p>
+                          
+                          <p class="project-card__description">
+                            An interactive storytelling web experience built around an engaging digital narrative. The experience uses interactive scenes, chapter navigation, animations, and multimedia elements to make the story more immersive.
+                          </p>
+                          <p class="project-card__subtitle">Features</p>
+                          <ul class="project-card__features">
+                            <li>Interactive scenes and chapters.</li>
+                            <li>Scene and chapter navigation.</li>
+                            <li>CSS and JavaScript animations.</li>
+                            <li>Background music and audio controls.</li>
+                            <li>Settings and user interaction.</li>
+                            <li>Responsive web interface.</li>
+                          </ul>
+                          <p class="project-card__subtitle">Technologies</p>
+                          <ul class="project-card__tags">
+                            <li class="project-card__tag">HTML5</li>
+                            <li class="project-card__tag">CSS3</li>
+                            <li class="project-card__tag">JavaScript</li>
+                          </ul>
+                          <p class="project-card__context">
+                            Role: Solo developer. Recognition: Code &amp; Canvas Hackathon - 1st Runner-Up.
+                          </p>
+                          <div class="project-card__actions"><ul class="project-card__links">
+                            <li><a class="project-card__link project-card__link--github" href="https://github.com/Zelycx/codencanvas-queenbee" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+                            <li><a class="project-card__link project-card__link--demo" href="https://codencanvas-queenbee.netlify.app/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+                          </ul></div>
+        </div>
+      </details>
+</article>
+
+            <!-- Anino't Salin -->
+            <article class="project-card project-card--compact" id="project-aninotsalin">
+      <div class="project-card__preview">
+        <div class="project-card__image">
+                <img class="project-card__img" src="Assets/Project Images/Anino%27t%20Salin.png" alt="Anino't Salin website project screenshot" width="560" height="280" loading="lazy" decoding="async">
+                <img class="project-card__img" src="Assets/Project Images/Anino%27t%20Salin2.png" alt="Anino't Salin website project screenshot" width="560" height="280" loading="lazy" decoding="async">
+              </div>
+        <h3 class="project-card__title">Anino't Salin</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Web Development / Website Project</p>
+                          
+                          <p class="project-card__description">
+                            An interactive website project.
+                          </p>
+                          <div class="project-card__actions"><ul class="project-card__links">
+                            <li><a class="project-card__link project-card__link--demo" href="https://aninotsalin.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo</a></li>
+                          </ul></div>
+        </div>
+      </details>
+</article>
+
+            <!-- Popcorn & Chill -->
+            <article class="project-card project-card--compact" id="project-popcorn-chill">
+      <div class="project-card__preview">
+        <div class="project-card__image">
+                <img class="project-card__img" src="Assets/Project Images/Popcorn%20%26%20Chill.png" alt="Popcorn &amp; Chill movie browsing website screenshot" width="560" height="267" loading="lazy" decoding="async">
+              </div>
+        <h3 class="project-card__title">Popcorn &amp; Chill</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Web Development / Website Project</p>
+                          
+                          <p class="project-card__description">
+                            A movie/TV browsing website branded "P&amp;C" with Action, Romance, and Horror sections, trending titles, trailers, and popular-artist highlights.
+                          </p>
+                          <div class="project-card__actions"><ul class="project-card__links">
+                            <li><a class="project-card__link project-card__link--demo" href="https://popcornandchill.netlify.app/" target="_blank" rel="noopener noreferrer">Live Demo</a></li>
+                          </ul></div>
+        </div>
+      </details>
+</article>
+
+          </div>
+        </section>
+
+        <!-- 2. Game Development -->
+        <section class="project-subsection" aria-labelledby="subsection-games">
+          <h3 class="project-subsection__heading" id="subsection-games">Game Development</h3>
+          <div class="other-projects__grid">
+
+            <!-- HollowHeart -->
+            <article class="project-card project-card--compact" id="project-hollowheart">
+      <div class="project-card__preview">
+        <div class="project-card__image">
+                <img class="project-card__img" src="Assets/Project Images/October%20Jam.png" alt="HollowHeart 2D isometric base-defense game screenshot from RUN.world October Jam" width="560" height="178" loading="lazy" decoding="async">
+                <img class="project-card__img" src="Assets/Project Images/October%20Jam2.png" alt="HollowHeart 2D isometric base-defense game screenshot from RUN.world October Jam" width="553" height="319" loading="lazy" decoding="async">
+              </div>
+        <h3 class="project-card__title">HollowHeart</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Game Development</p>
+                          
+                          <p class="project-card__description">
+                            A 2D isometric survival and base-defense game centered on resource management, defensive structures, monster encounters, and progression.
+                          </p>
+                          <p class="project-card__subtitle">Gameplay direction</p>
+                          <ul class="project-card__features">
+                            <li>Base and core defense.</li>
+                            <li>Survival mechanics.</li>
+                            <li>Resource management.</li>
+                            <li>Monster collection.</li>
+                            <li>Defensive structures and upgrades.</li>
+                            <li>Enemy waves and progression systems.</li>
+                          </ul>
+                          <p class="project-card__context">
+                            Platform: RUN.world. Recognition: RUN.world October Jam - 2nd Runner-Up. Prize: $800 USD. Competition scale: 1,533 entries.
+                          </p>
+                          <div class="project-card__actions"><ul class="project-card__links">
+                            <li><a class="project-card__link" href="https://run.world/zelycx/hollowheart" target="_blank" rel="noopener noreferrer">Project page</a></li>
+                          </ul></div>
+        </div>
+      </details>
+</article>
+
+            <!-- FlashDark -->
+            <article class="project-card project-card--compact" id="project-flashdark">
+      <div class="project-card__preview">
+        <h3 class="project-card__title">FlashDark</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Game Development / Psychological Horror</p>
+                          
+                          <p class="project-card__description">
+                            A psychological horror game created during the SikapTala Game Jam. The story features a child trapped on an island and explores a dark, unsettling atmosphere.
+                          </p>
+                          <p class="project-card__context">Competition: SikapTala Game Jam.</p>
+                          <p class="project-card__context">Recognition: Participant.</p>
+        </div>
+      </details>
+</article>
+
+            <!-- Stay -->
+            <article class="project-card project-card--compact" id="project-stay">
+      <div class="project-card__preview">
+        <h3 class="project-card__title">Stay</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Game Development / Narrative Storytelling</p>
+                          
+                          <p class="project-card__description">
+                            A story-driven game created during Explicit Game Jam. Its narrative explores the emotions of longing for someone and hatred.
+                          </p>
+                          <p class="project-card__context">Competition: Explicit Game Jam.</p>
+                          <p class="project-card__context">Recognition: Participant.</p>
+                          <div class="project-card__actions"><ul class="project-card__links">
+                            <li><a class="project-card__link" href="https://vengeance-studios.itch.io/stay" target="_blank" rel="noopener noreferrer">Play Stay</a></li>
+                          </ul></div>
+        </div>
+      </details>
+</article>
+
+          </div>
+        </section>
+
+        <!-- 3. Desktop and Management Systems -->
+        <section class="project-subsection" aria-labelledby="subsection-desktop">
+          <h3 class="project-subsection__heading" id="subsection-desktop">Desktop and Management Systems</h3>
+          <div class="other-projects__grid">
+
+            <!-- Retail Shop POS -->
+            <article class="project-card project-card--compact" id="project-retail-shop-pos">
+      <div class="project-card__preview">
+        <h3 class="project-card__title">Retail Shop POS</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Desktop Development / Point-of-Sale Systems</p>
+                          
+                          <p class="project-card__description">
+                            A retail point-of-sale system designed to manage products, inventory, customer transactions, and sales records.
+                          </p>
+                          <p class="project-card__subtitle">Features</p>
+                          <ul class="project-card__features">
+                            <li>Role-based login and access control.</li>
+                            <li>Product and category management.</li>
+                            <li>Shopping cart and transaction processing.</li>
+                            <li>Checkout and inventory updates.</li>
+                            <li>Cancellation and transaction rollback.</li>
+                            <li>PDF receipt generation.</li>
+                            <li>Sales history and reports.</li>
+                            <li>Barcode generation.</li>
+                          </ul>
+                          <p class="project-card__subtitle">Technologies</p>
+                          <ul class="project-card__tags">
+                            <li class="project-card__tag">C#</li>
+                            <li class="project-card__tag">.NET Windows Forms</li>
+                            <li class="project-card__tag">MySQL</li>
+                          </ul>
+                          <div class="project-card__actions"><ul class="project-card__links">
+                            <li><a class="project-card__link project-card__link--github" href="https://github.com/Zelycx/Point-of-Sale-System-for-a-Retail-Shop" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+                          </ul></div>
+        </div>
+      </details>
+</article>
+
+
+
+
+            <!-- Shopping Cart System -->
+            <article class="project-card project-card--compact" id="project-shopping-cart-system">
+      <div class="project-card__preview">
+        <h3 class="project-card__title">Shopping Cart System</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Software Engineering / Object-Oriented Programming</p>
+                          
+                          <p class="project-card__description">
+                            A console-based shopping cart application demonstrating object-oriented programming, product management, shopping workflows, stock validation, and checkout processing.
+                          </p>
+                          <p class="project-card__subtitle">Features</p>
+                          <ul class="project-card__features">
+                            <li>Product and category organization.</li>
+                            <li>Product searching.</li>
+                            <li>Cart management.</li>
+                            <li>Stock validation.</li>
+                            <li>Low-stock alerts.</li>
+                            <li>Checkout and payment validation.</li>
+                            <li>Receipt generation.</li>
+                            <li>Runtime order history.</li>
+                          </ul>
+                          <p class="project-card__subtitle">Technologies</p>
+                          <ul class="project-card__tags">
+                            <li class="project-card__tag">C#</li>
+                            <li class="project-card__tag">Object-Oriented Programming</li>
+                          </ul>
+                          <div class="project-card__actions"><ul class="project-card__links">
+                            <li><a class="project-card__link project-card__link--github" href="https://github.com/Zelycx/SCY-Y1-Q-002-003" target="_blank" rel="noopener noreferrer">GitHub repository</a></li>
+                          </ul></div>
+        </div>
+      </details>
+</article>
+
+
+
+
+            <!-- ESC Route -->
+            <article class="project-card project-card--compact" id="project-esc-route">
+      <div class="project-card__preview">
+        <div class="project-card__image">
+                <img class="project-card__img" src="Assets/Project Images/codespark.jpg" alt="ESC Route team project screenshot from CodeSpark Hackathon" width="320" height="320" loading="lazy" decoding="async">
+                <img class="project-card__img" src="Assets/Project Images/codespark3.JPG" alt="ESC Route team project screenshot from CodeSpark Hackathon" width="427" height="320" loading="lazy" decoding="async">
+              </div>
+        <h3 class="project-card__title">ESC Route</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Emergency Services / Team Software Project</p>
+                          
+                          <p class="project-card__description">
+                            An emergency-services locator application developed to help users find relevant emergency service locations.
+                          </p>
+                          <p class="project-card__context">
+                            Role: Team Lead. This is a team-developed project. Recognition: CodeSpark Hackathon, PUP - 2nd Runner-Up. Development context: John Ezekiel's first hackathon during first year at PUP; the team competed against higher-year students.
+                          </p>
+                          <div class="project-card__actions"><ul class="project-card__links">
+                            <li><a class="project-card__link project-card__link--github" href="https://github.com/BastiAutoplay/ESC-Route" target="_blank" rel="noopener noreferrer">GitHub repository (team)</a></li>
+                          </ul></div>
+        </div>
+      </details>
+</article>
+
+          </div>
+        </section>
+
+        <!-- 4. Freelance & Client Projects -->
+        <section class="project-subsection" aria-labelledby="subsection-freelance">
+          <h3 class="project-subsection__heading" id="subsection-freelance">Freelance &amp; Client Projects</h3>
+          <div class="other-projects__grid">
+
+            <!-- Coffee Shop Ordering System -->
+            <article class="project-card project-card--compact" id="project-coffee-shop-ordering-system">
+      <div class="project-card__preview">
+        <div class="project-card__image">
+                <img class="project-card__img" src="Assets/Project Images/Coffee%20Shop%27s%20POS%20System%20-%20Freelance.png" alt="Coffee Shop Ordering System freelance project screenshot" width="560" height="159" loading="lazy" decoding="async">
+                <img class="project-card__img" src="Assets/Project Images/Coffee%20Shop%27s%20POS%20System%20-%20Freelance2.png" alt="Coffee Shop Ordering System freelance project screenshot" width="437" height="320" loading="lazy" decoding="async">
+              </div>
+        <h3 class="project-card__title">Coffee Shop Ordering System</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Freelance Software Development / Ordering Systems</p>
+                          
+                          <p class="project-card__status"><span class="project-card__label">Freelance / Client Project.</span></p>
+                          <p class="project-card__description">
+                            A custom ordering system developed as a freelance client project for a coffee shop. The project involved building software tailored to the client's ordering needs.
+                          </p>
+        </div>
+      </details>
+</article>
+
+            <!-- Library Management System -->
+            <article class="project-card project-card--compact" id="project-library-management-system">
+      <div class="project-card__preview">
+        <div class="project-card__image">
+                <img class="project-card__img" src="Assets/Project Images/Library%20Management%20System%20-%20Freelance.png" alt="Library Management System freelance project screenshot" width="560" height="223" loading="lazy" decoding="async">
+              </div>
+        <h3 class="project-card__title">Library Management System</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Freelance Software Development / Management Systems</p>
+                          
+                          <p class="project-card__status"><span class="project-card__label">Freelance / Client Project.</span></p>
+                          <p class="project-card__description">
+                            A library management system developed as a freelance client project to support library-related management needs.
+                          </p>
+        </div>
+      </details>
+</article>
+
+            <!-- Laboratory Software Projects — 30+ Projects -->
+            <article class="project-card project-card--compact" id="project-laboratory-software-projects">
+      <div class="project-card__preview">
+        <h3 class="project-card__title">Laboratory Software Projects &mdash; 30+ Projects</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">Freelance Software Development / Laboratory Software Projects</p>
+                          
+                          <p class="project-card__status"><span class="project-card__label">Freelance / Client Project.</span></p>
+                          <p class="project-card__description">
+                            During Grade 11 and Grade 12, I completed more than 30 small laboratory-related software projects for students at my school as paid freelance development work. These projects gave me early practical experience handling requirements and delivering software solutions for other people.
+                          </p>
+        </div>
+      </details>
+</article>
+
+          </div>
+        </section>
+
+        <!-- Mobile Development -->
+        <section class="project-subsection" aria-labelledby="subsection-mobile">
+          <h3 class="project-subsection__heading" id="subsection-mobile">Mobile Development</h3>
+          <div class="other-projects__grid">
+
+            <!-- MoneyMemoryAI -->
+            <article class="project-card project-card--compact" id="project-moneymemoryai">
+      <div class="project-card__preview">
+        <h3 class="project-card__title">MoneyMemoryAI</h3>
+      </div>
+      <details class="project-card__details">
+        <summary class="project-card__toggle">Show Details</summary>
+        <div class="project-card__body">
+          <p class="project-card__category">AI Applications / Personal Finance / Android Development</p>
+                          
+                          <p class="project-card__status"><span class="project-card__label">Status:</span> In development.</p>
+                          <p class="project-card__description">
+                            A personal finance application designed to help users record income, track expenses, organize financial records, and better understand their spending habits with AI-assisted features.
+                          </p>
+                          <p class="project-card__subtitle">Planned Capabilities</p>
+                          <ul class="project-card__features">
+                            <li>Native Android application using Java.</li>
+                            <li>Income and expense tracking.</li>
+                            <li>Transaction and financial history.</li>
+                            <li>Receipt scanning.</li>
+                            <li>Expense organization and categorization.</li>
+                            <li>Natural-language interaction.</li>
+                            <li>AI-assisted financial insights.</li>
+                          </ul>
+                          <p class="project-card__subtitle">Technical stack</p>
+                          <ul class="project-card__tags">
+                            <li class="project-card__tag">Java</li>
+                            <li class="project-card__tag">Android</li>
+                            <li class="project-card__tag">AI integration</li>
+                          </ul>
+                          <div class="project-card__actions"><ul class="project-card__links">
+                              <li><a class="project-card__link project-card__link--github" href="https://github.com/Zelycx/MoneyMemoryAi" target="_blank" rel="noopener noreferrer">GitHub repository</a></li></ul></div>
+        </div>
+      </details>
+</article>
+
+          </div>
+        </section>
+
+      </details>
+      </section> <!-- Other Projects remains inside existing #projects main view -->
+      </section> <!-- Close existing #projects section -->
+
+    <!-- ==========================================
+         SKILLS SECTION
+         Technology lists are grouped into seven categories.
+    ========================================== -->
+<!-- SKILLS & TECHNOLOGIES
+     Category filters and a list of known technologies.
+     Add or remove skills as <li> items inside each skills-category. Keep data-action="filter-skills". Keep id="skills". -->
+    <section class="skills section main-section" id="skills" aria-labelledby="skills-heading">
+
+    <!-- ==============================================================
+         D) NEW SKILL (comments only; not shown on the website)
+
+         Add one <li class="skills-list__item"> inside the correct category's
+         <ul class="skills-list"> (do not invent a category). Keep the
+         .skills-list__icon slot + .skills-list__name. No fake logo;
+         leave .skills-list__icon empty unless a real local SVG/PNG exists.
+         No proficiency / percentage / rating is added.
+
+    <li class="skills-list__item">
+      <span class="skills-list__icon" aria-hidden="true"></span>
+      <span class="skills-list__name">New Skill</span>
+    </li>
+         ============================================================== -->
+      <header class="section__header">
+        <p class="section__eyebrow">Skills</p>
+        <h2 class="section__heading" id="skills-heading">Skills &amp; Technologies</h2>
+        <p class="section__intro">Technologies and tools used in practice. No artificial percentage ratings, mastery levels, certifications, or professional endorsements are shown.</p>
+      </header>
+
+      <!-- Technology conveyor: names only; duplicate track is decorative and hidden from assistive technology. -->
+      <div class="technology-conveyor" aria-label="Technology conveyor">
+        <div class="technology-conveyor__viewport">
+          <div class="technology-conveyor__track">
+            <div class="technology-conveyor__group">
+              <span class="technology-conveyor__name">Python</span><span class="technology-conveyor__name">Java</span><span class="technology-conveyor__name">Kotlin</span><span class="technology-conveyor__name">C#</span><span class="technology-conveyor__name">C++</span><span class="technology-conveyor__name">PHP</span><span class="technology-conveyor__name">JavaScript</span><span class="technology-conveyor__name">TypeScript</span><span class="technology-conveyor__name">SQL</span><span class="technology-conveyor__name">HTML</span><span class="technology-conveyor__name">CSS</span><span class="technology-conveyor__name">XML</span><span class="technology-conveyor__name">HTML5</span><span class="technology-conveyor__name">CSS3</span><span class="technology-conveyor__name">React</span><span class="technology-conveyor__name">Vite</span><span class="technology-conveyor__name">Responsive Web Design</span><span class="technology-conveyor__name">FastAPI</span><span class="technology-conveyor__name">MySQL</span><span class="technology-conveyor__name">Firebase</span><span class="technology-conveyor__name">Cloud Firestore</span><span class="technology-conveyor__name">Room Database</span><span class="technology-conveyor__name">XAMPP</span><span class="technology-conveyor__name">Large Language Model Integration</span><span class="technology-conveyor__name">Gemini</span><span class="technology-conveyor__name">Groq</span><span class="technology-conveyor__name">Firebase AI Logic</span><span class="technology-conveyor__name">PyTorch</span><span class="technology-conveyor__name">LiteRT</span><span class="technology-conveyor__name">Local AI Inference</span><span class="technology-conveyor__name">Vision-Language Model Integration</span><span class="technology-conveyor__name">Hybrid AI Architecture</span><span class="technology-conveyor__name">AI Application Development</span><span class="technology-conveyor__name">Android Development</span><span class="technology-conveyor__name">Jetpack Compose</span><span class="technology-conveyor__name">SwiftUI</span><span class="technology-conveyor__name">Room</span><span class="technology-conveyor__name">Android XML Layouts</span><span class="technology-conveyor__name">XML-based Android UI layouts</span><span class="technology-conveyor__name">Android Studio</span><span class="technology-conveyor__name">Visual Studio</span><span class="technology-conveyor__name">Visual Studio Code</span><span class="technology-conveyor__name">Eclipse</span><span class="technology-conveyor__name">NetBeans</span><span class="technology-conveyor__name">Git</span><span class="technology-conveyor__name">GitHub</span><span class="technology-conveyor__name">Unity</span><span class="technology-conveyor__name">Godot</span><span class="technology-conveyor__name">Game systems development</span><span class="technology-conveyor__name">Gameplay programming</span>
+            </div>
+            <div class="technology-conveyor__group" aria-hidden="true">
+              <span class="technology-conveyor__name">Python</span><span class="technology-conveyor__name">Java</span><span class="technology-conveyor__name">Kotlin</span><span class="technology-conveyor__name">C#</span><span class="technology-conveyor__name">C++</span><span class="technology-conveyor__name">PHP</span><span class="technology-conveyor__name">JavaScript</span><span class="technology-conveyor__name">TypeScript</span><span class="technology-conveyor__name">SQL</span><span class="technology-conveyor__name">HTML</span><span class="technology-conveyor__name">CSS</span><span class="technology-conveyor__name">XML</span><span class="technology-conveyor__name">HTML5</span><span class="technology-conveyor__name">CSS3</span><span class="technology-conveyor__name">React</span><span class="technology-conveyor__name">Vite</span><span class="technology-conveyor__name">Responsive Web Design</span><span class="technology-conveyor__name">FastAPI</span><span class="technology-conveyor__name">MySQL</span><span class="technology-conveyor__name">Firebase</span><span class="technology-conveyor__name">Cloud Firestore</span><span class="technology-conveyor__name">Room Database</span><span class="technology-conveyor__name">XAMPP</span><span class="technology-conveyor__name">Large Language Model Integration</span><span class="technology-conveyor__name">Gemini</span><span class="technology-conveyor__name">Groq</span><span class="technology-conveyor__name">Firebase AI Logic</span><span class="technology-conveyor__name">PyTorch</span><span class="technology-conveyor__name">LiteRT</span><span class="technology-conveyor__name">Local AI Inference</span><span class="technology-conveyor__name">Vision-Language Model Integration</span><span class="technology-conveyor__name">Hybrid AI Architecture</span><span class="technology-conveyor__name">AI Application Development</span><span class="technology-conveyor__name">Android Development</span><span class="technology-conveyor__name">Jetpack Compose</span><span class="technology-conveyor__name">SwiftUI</span><span class="technology-conveyor__name">Room</span><span class="technology-conveyor__name">Android XML Layouts</span><span class="technology-conveyor__name">XML-based Android UI layouts</span><span class="technology-conveyor__name">Android Studio</span><span class="technology-conveyor__name">Visual Studio</span><span class="technology-conveyor__name">Visual Studio Code</span><span class="technology-conveyor__name">Eclipse</span><span class="technology-conveyor__name">NetBeans</span><span class="technology-conveyor__name">Git</span><span class="technology-conveyor__name">GitHub</span><span class="technology-conveyor__name">Unity</span><span class="technology-conveyor__name">Godot</span><span class="technology-conveyor__name">Game systems development</span><span class="technology-conveyor__name">Gameplay programming</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category tabs; existing filter hooks preserved. JavaScript implements W3C ARIA tab keyboard behavior. -->
+      <div class="skills-filters" role="tablist" aria-label="Skill categories">
+        <button type="button" class="filter-button" data-action="filter-skills" data-filter="programming-languages-and-markup" data-category="programming-languages-and-markup" aria-pressed="false">Programming Languages and Markup</button>
+        <button type="button" class="filter-button" data-action="filter-skills" data-filter="frontend-development" data-category="frontend-development" aria-pressed="false">Frontend Development</button>
+        <button type="button" class="filter-button" data-action="filter-skills" data-filter="backend-databases" data-category="backend-databases" aria-pressed="false">Backend and Databases</button>
+        <button type="button" class="filter-button" data-action="filter-skills" data-filter="artificial-intelligence-machine-learning" data-category="artificial-intelligence-machine-learning" aria-pressed="false">Artificial Intelligence and Machine Learning</button>
+        <button type="button" class="filter-button" data-action="filter-skills" data-filter="mobile-development" data-category="mobile-development" aria-pressed="false">Mobile Development</button>
+        <button type="button" class="filter-button" data-action="filter-skills" data-filter="development-tools" data-category="development-tools" aria-pressed="false">Development Tools</button>
+        <button type="button" class="filter-button" data-action="filter-skills" data-filter="game-development" data-category="game-development" aria-pressed="false">Game Development</button>
+      </div>
+
+      <!-- Skills display container -->
+      <div class="skills__display" id="skills-display">
+      <!-- Skills panels are driven by the seven ARIA tabs above; no pie chart or percentages. -->
+      <div class="skills-panels" id="skills-panels">
+          <article class="skills-panel skills-category" id="skills-panel-1" data-category="programming-languages-and-markup" data-segment="1">
+            <h3 class="skills-category__title">Programming Languages and Markup</h3>
+            <ul class="skills-list">
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Python.jpg" alt="Python" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Python</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Java.jpg" alt="Java" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Java</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Kotlin.jpg" alt="Kotlin" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Kotlin</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/CSharp.jpg" alt="C#" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">C#</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/C%2B%2B.jpg" alt="C++" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">C++</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/PHP.jpg" alt="PHP" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">PHP</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/JavaScript.jpg" alt="JavaScript" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">JavaScript</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/TypeScript.jpg" alt="TypeScript" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">TypeScript</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/SQL.jpg" alt="SQL" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">SQL</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/HTML.jpg" alt="HTML" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">HTML</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/CSS.jpg" alt="CSS" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">CSS</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/XML.jpg" alt="XML" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">XML</span></li>
+            </ul>
+          </article>
+          <article class="skills-panel skills-category" id="skills-panel-2" data-category="frontend-development" data-segment="2">
+            <h3 class="skills-category__title">Frontend Development</h3>
+            <ul class="skills-list">
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/HTML.jpg" alt="HTML5" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">HTML5</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/CSS.jpg" alt="CSS3" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">CSS3</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/JavaScript.jpg" alt="JavaScript" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">JavaScript</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/React%20JS.jpg" alt="React" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">React</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/TypeScript.jpg" alt="TypeScript" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">TypeScript</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Vite.jpg" alt="Vite" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Vite</span></li>
+              <li class="skills-list__item skill-card skill-card--text"><span class="skills-list__name">Responsive Web Design</span></li>
+            </ul>
+          </article>
+          <article class="skills-panel skills-category" id="skills-panel-3" data-category="backend-databases" data-segment="3">
+            <h3 class="skills-category__title">Backend and Databases</h3>
+            <ul class="skills-list">
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/FastAPI.jpg" alt="FastAPI" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">FastAPI</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/MySQL.jpg" alt="MySQL" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">MySQL</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Firebase.jpg" alt="Firebase" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Firebase</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Cloud%20FireStore.jpg" alt="Cloud Firestore" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Cloud Firestore</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/RoomDatabase.jpg" alt="Room Database" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Room Database</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/SQL.jpg" alt="SQL" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">SQL</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/XAMPP.jpg" alt="XAMPP" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">XAMPP</span></li>
+            </ul>
+          </article>
+          <article class="skills-panel skills-category" id="skills-panel-4" data-category="artificial-intelligence-machine-learning" data-segment="4">
+            <h3 class="skills-category__title">Artificial Intelligence and Machine Learning</h3>
+            <ul class="skills-list">
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Gemini.jpg" alt="Gemini" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Gemini</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/groq.jpg" alt="Groq" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Groq</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Firebase.jpg" alt="Firebase AI Logic" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Firebase AI Logic</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/PyTorch.jpg" alt="PyTorch" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">PyTorch</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/TensorFlow.jpg" alt="TensorFlow" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">TensorFlow</span></li>
+              <li class="skills-list__item skill-card skill-card--text"><span class="skills-list__name">Large Language Model Integration</span></li>
+              <li class="skills-list__item skill-card skill-card--text"><span class="skills-list__name">LiteRT</span></li>
+              <li class="skills-list__item skill-card skill-card--text"><span class="skills-list__name">Local AI Inference</span></li>
+              <li class="skills-list__item skill-card skill-card--text"><span class="skills-list__name">Vision-Language Model Integration</span></li>
+              <li class="skills-list__item skill-card skill-card--text"><span class="skills-list__name">Hybrid AI Architecture</span></li>
+              <li class="skills-list__item skill-card skill-card--text"><span class="skills-list__name">AI Application Development</span></li>
+            </ul>
+          </article>
+          <article class="skills-panel skills-category" id="skills-panel-5" data-category="mobile-development" data-segment="5">
+            <h3 class="skills-category__title">Mobile Development</h3>
+            <ul class="skills-list">
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Kotlin.jpg" alt="Kotlin" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Kotlin</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Java.jpg" alt="Java" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Java</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/JetCompose.jpg" alt="Jetpack Compose" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Jetpack Compose</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/SwiftUI.jpg" alt="SwiftUI" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">SwiftUI</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/RoomDatabase.jpg" alt="Room" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Room</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/XML.jpg" alt="Android XML Layouts" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Android XML Layouts</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/XML.jpg" alt="XML-based Android UI layouts" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">XML-based Android UI layouts</span></li>
+              <li class="skills-list__item skill-card skill-card--text"><span class="skills-list__name">Android Development</span></li>
+            </ul>
+          </article>
+          <article class="skills-panel skills-category" id="skills-panel-6" data-category="development-tools" data-segment="6">
+            <h3 class="skills-category__title">Development Tools</h3>
+            <ul class="skills-list">
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/AndroidStudio.jpg" alt="Android Studio" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Android Studio</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/VS.jpg" alt="Visual Studio" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Visual Studio</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/VSC.jpg" alt="Visual Studio Code" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Visual Studio Code</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Eclipse.jpg" alt="Eclipse" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Eclipse</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Netbeans.jpg" alt="NetBeans" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">NetBeans</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Git.jpg" alt="Git" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">Git</span></li>
+              <li class="skills-list__item skill-card skill-card--icon"><img class="skill-card__icon" src="Assets/Skills%20Icon/Github.jpg" alt="GitHub" width="64" height="64" loading="lazy" decoding="async"><span class="skills-list__name">GitHub</span></li>
+            </ul>
+          </article>
+          <article class="skills-panel skills-category" id="skills-panel-7" data-category="game-development" data-segment="7">
+            <h3 class="skills-category__title">Game Development</h3>
+            <ul class="skills-list">
+              <li class="skills-list__item skill-card skill-card--text"><span class="skills-list__name">Unity</span></li>
+              <li class="skills-list__item skill-card skill-card--text"><span class="skills-list__name">Godot</span></li>
+              <li class="skills-list__item skill-card skill-card--text"><span class="skills-list__name">Game Systems Development</span></li>
+              <li class="skills-list__item skill-card skill-card--text"><span class="skills-list__name">Gameplay Programming</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+</section>
+
+    <!-- ==========================================
+         ACHIEVEMENTS SECTION
+         Competition, participation, and academic recognition entries.
+    ========================================== -->
+<!-- ACHIEVEMENTS & RECOGNITION
+     Competition and academic entries in a timeline list.
+     Each <li> wraps one <article class="achievement-card">. Copy one to add an achievement. Keep id="achievements". -->
+    <section class="achievements section main-section" id="achievements" aria-labelledby="achievements-heading">
+      <header class="section__header">
+        <p class="section__eyebrow">Recognition</p>
+        <h2 class="section__heading" id="achievements-heading">Achievements &amp; Recognition</h2>
+      </header>
+
+    <!-- ==============================================================
+         C) NEW ACHIEVEMENT (comments only; not shown on the website)
+
+         Each achievement is a <li class="achievements-timeline__item">
+         wrapping one <article class="achievement-card">. Copy this complete
+         item, paste it inside the matching <ol class="achievement-group__list">
+         (Competition Placements / Hackathon and Game Jam Participation /
+         Academic Recognition, container id="achievements-timeline"), then
+         update what applies. Do not invent placements or facts.
+
+         Update as needed: competition name, project name, placement,
+         description, evidence image, date (use <time datetime="YYYY-MM-DD">),
+         and project link.
+
+    <li class="achievements-timeline__item">
+      <article class="achievement-card achievement-card--placement">
+        <h3 class="achievement-card__name">Competition Name</h3>
+        <p class="achievement-card__placement placement-badge placement-badge--first"><span class="achievement-card__label">Placement:</span> 1st Runner-Up</p>
+        <p class="achievement-card__project"><span class="achievement-card__label">Project or category:</span> Project Name</p>
+        <p class="achievement-card__description">Briefly describe the achievement.</p>
+        <p class="achievement-card__detail"><span class="achievement-card__label">Prize:</span> $0.</p>
+        <p class="achievement-card__date"><span class="achievement-card__label">Date:</span> <time datetime="2026-01-01">January 1, 2026</time>.</p>
+        <figure class="achievement-card__media">
+          <img class="achievement-card__image" src="Assets/Project Images/your-image.png" alt="Competition evidence" width="560" height="320" loading="lazy" decoding="async">
+        </figure>
+        <p class="achievement-card__evidence"><a href="https://example.com" target="_blank" rel="noopener noreferrer">Project link</a></p>
+      </article>
+    </li>
+         ============================================================== -->
+
+       <!-- Each achievement is a <li> wrapping one <article class="achievement-card">.
+           Edit competition name, project, placement, prize, date, evidence image, and link. -->
+      <div class="achievements-groups achievements-timeline" id="achievements-timeline">
+
+        <!-- A. Competition Placements -->
+        <section class="achievement-group" aria-labelledby="achievements-placements-heading">
+          <header class="achievement-group__header">
+            <p class="achievement-group__eyebrow">Group A</p>
+            <h3 class="achievement-group__title" id="achievements-placements-heading">Competition Placements</h3>
+          </header>
+          <ol class="achievement-group__list">
+
+            <li class="achievements-timeline__item">
+              <article class="achievement-card achievement-card--placement achievement-card--featured">
+                <h3 class="achievement-card__name">RUN.world October Jam</h3>
+                <p class="achievement-card__placement placement-badge placement-badge--second"><span class="achievement-card__label">Placement:</span> 2nd Runner-Up</p>
+                <p class="achievement-card__project"><span class="achievement-card__label">Project or category:</span> HollowHeart</p>
+                <p class="achievement-card__description">A 2D isometric survival and base-defense game placed 2nd Runner-Up at the RUN.world October Jam.</p>
+                <ul class="achievement-card__details">
+                  <li class="achievement-card__detail"><span class="achievement-card__label">Prize:</span> $800 USD.</li>
+                  <li class="achievement-card__detail"><span class="achievement-card__label">Competition scale:</span> 1,533 entries.</li>
+                </ul>
+                <figure class="achievement-card__media">
+                  <img class="achievement-card__image" src="Assets/Project Images/October%20Jam2.png" alt="HollowHeart 2D isometric base-defense game screenshot from RUN.world October Jam" width="553" height="319" loading="lazy" decoding="async">
+                  <img class="achievement-card__image" src="Assets/Project Images/October%20Jam.png" alt="HollowHeart 2D isometric base-defense game screenshot from RUN.world October Jam" width="560" height="178" loading="lazy" decoding="async">
+                </figure>
+                <p class="achievement-card__evidence"><a href="https://run.world/zelycx/hollowheart" target="_blank" rel="noopener noreferrer">Project page</a></p>
+              </article>
+            </li>
+
+            <li class="achievements-timeline__item">
+              <article class="achievement-card achievement-card--placement">
+                <h3 class="achievement-card__name">#HACKLaguna 2026</h3>
+                <p class="achievement-card__placement placement-badge placement-badge--first"><span class="achievement-card__label">Placement:</span> 1st Runner-Up</p>
+                <p class="achievement-card__project"><span class="achievement-card__label">Project or category:</span> CIEL: Your Safe Space</p>
+                <p class="achievement-card__description">CIEL: Your Safe Space placed 1st Runner-Up at #HACKLaguna 2026.</p>
+                <ul class="achievement-card__context">
+                  <li>90-minute development period.</li>
+                  <li>Team members were randomly assigned.</li>
+                  <li>Required collaboration with unfamiliar teammates.</li>
+                  <li>Addressed the difficulty young people sometimes experience when asking faith-related questions in person.</li>
+                </ul>
+                <figure class="achievement-card__media" id="ciel-hacklaguna-gallery" data-shared-gallery="ciel-hacklaguna" data-lightbox-gallery aria-label="#HACKLaguna CIEL evidence gallery"></figure>
+                <p class="achievement-card__evidence"><a href="https://github.com/Zelycx/CIEL-HACKLaguna-2026" target="_blank" rel="noopener noreferrer">Project repository</a></p>
+              </article>
+            </li>
+
+            <li class="achievements-timeline__item">
+              <article class="achievement-card achievement-card--placement">
+                <h3 class="achievement-card__name">CodeSpark Hackathon - PUP</h3>
+                <p class="achievement-card__placement placement-badge placement-badge--second"><span class="achievement-card__label">Placement:</span> 2nd Runner-Up</p>
+                <p class="achievement-card__project"><span class="achievement-card__label">Project or category:</span> ESC Route</p>
+                <p class="achievement-card__description">ESC Route, an emergency-services locator, placed 2nd Runner-Up at CodeSpark Hackathon, PUP.</p>
+                <ul class="achievement-card__context">
+                  <li>First hackathon.</li>
+                  <li>Participated during first year at PUP.</li>
+                  <li>John Ezekiel served as Team Lead.</li>
+                  <li>Competed against higher-year students.</li>
+                  <li>Team project; the repository is a team repository.</li>
+                </ul>
+                <figure class="achievement-card__media">
+                  <img class="achievement-card__image" src="Assets/Project Images/codespark2.jpg" alt="ESC Route team project screenshot from CodeSpark Hackathon" width="320" height="320" loading="lazy" decoding="async">
+                </figure>
+                <p class="achievement-card__evidence"><a href="https://github.com/BastiAutoplay/ESC-Route" target="_blank" rel="noopener noreferrer">Project repository (team)</a></p>
+              </article>
+            </li>
+
+            <li class="achievements-timeline__item">
+              <article class="achievement-card achievement-card--placement">
+                <h3 class="achievement-card__name">Code &amp; Canvas / CodeNCanvas Hackathon - PUP</h3>
+                <p class="achievement-card__placement placement-badge placement-badge--first"><span class="achievement-card__label">Placement:</span> 1st Runner-Up</p>
+                <p class="achievement-card__project"><span class="achievement-card__label">Project or category:</span> QueenBee</p>
+                <p class="achievement-card__description">QueenBee, an interactive storytelling web experience, placed 1st Runner-Up at Code &amp; Canvas / CodeNCanvas Hackathon, PUP.</p>
+                <ul class="achievement-card__context">
+                  <li>Solo development project.</li>
+                  <li>Participated during first year.</li>
+                  <li>Project focused on encouraging women in technology who may feel uncertain or lost in their journey.</li>
+                </ul>
+                <figure class="achievement-card__media achievement-evidence-gallery achievement-evidence-gallery--code-canvas" data-lightbox-gallery="code-canvas" aria-label="Code &amp; Canvas evidence gallery">
+                  <button type="button" class="evidence-gallery__item evidence-gallery__item--main lightbox-trigger" data-lightbox-trigger data-lightbox-src="Assets/Project Images/code-n-canvas2.png" data-lightbox-alt="QueenBee interactive storytelling web experience screenshot from Code &amp; Canvas / CodeNCanvas Hackathon - PUP" data-lightbox-caption="QueenBee — Code &amp; Canvas / CodeNCanvas Hackathon - PUP" aria-label="View larger QueenBee project image">
+                    <img class="achievement-card__image" src="Assets/Project Images/code-n-canvas2.png" alt="QueenBee interactive storytelling web experience screenshot from Code &amp; Canvas / CodeNCanvas Hackathon - PUP" width="1301" height="891" loading="lazy" decoding="async">
+                  </button>
+                  <button type="button" class="evidence-gallery__item lightbox-trigger" data-lightbox-trigger data-lightbox-src="Assets/Project Images/code-n-canvas.jpg" data-lightbox-alt="Code &amp; Canvas / CodeNCanvas competition evidence image" data-lightbox-caption="Code &amp; Canvas / CodeNCanvas Hackathon - PUP" aria-label="View larger Code &amp; Canvas competition evidence image">
+                    <img class="achievement-card__image" src="Assets/Project Images/code-n-canvas.jpg" alt="Code &amp; Canvas / CodeNCanvas competition evidence image" width="2048" height="2048" loading="lazy" decoding="async">
+                  </button>
+                  <button type="button" class="evidence-gallery__item lightbox-trigger" data-lightbox-trigger data-lightbox-src="Assets/Project Images/code-n-canvas3.png" data-lightbox-alt="Code-n-Canvas3 Code &amp; Canvas evidence image" data-lightbox-caption="Code-n-Canvas3 — Code &amp; Canvas evidence" aria-label="View larger Code-n-Canvas3 evidence image">
+                    <img class="achievement-card__image" src="Assets/Project Images/code-n-canvas3.png" alt="Code-n-Canvas3 Code &amp; Canvas evidence image" width="1377" height="1080" loading="lazy" decoding="async">
+                  </button>
+                  <button type="button" class="evidence-gallery__item lightbox-trigger" data-lightbox-trigger data-lightbox-src="Assets/Project Images/code-n-canvas4.png" data-lightbox-alt="Code &amp; Canvas / CodeNCanvas Hackathon - PUP evidence image 4" data-lightbox-caption="Code &amp; Canvas / CodeNCanvas Hackathon - PUP" aria-label="View larger Code &amp; Canvas evidence image 4">
+                    <img class="achievement-card__image" src="Assets/Project Images/code-n-canvas4.png" alt="Code &amp; Canvas / CodeNCanvas Hackathon - PUP evidence image 4" width="1911" height="890" loading="lazy" decoding="async">
+                  </button>
+                  <button type="button" class="evidence-gallery__item lightbox-trigger" data-lightbox-trigger data-lightbox-src="Assets/Project Images/code-n-canvas5.png" data-lightbox-alt="Code &amp; Canvas / CodeNCanvas Hackathon - PUP evidence image 5" data-lightbox-caption="Code &amp; Canvas / CodeNCanvas Hackathon - PUP" aria-label="View larger Code &amp; Canvas evidence image 5">
+                    <img class="achievement-card__image" src="Assets/Project Images/code-n-canvas5.png" alt="Code &amp; Canvas / CodeNCanvas Hackathon - PUP evidence image 5" width="1332" height="841" loading="lazy" decoding="async">
+                  </button>
+                </figure>
+                <p class="achievement-card__evidence"><a href="https://github.com/Zelycx/codencanvas-queenbee" target="_blank" rel="noopener noreferrer">Project repository</a></p>
+              </article>
+            </li>
+
+            <li class="achievements-timeline__item">
+              <article class="achievement-card achievement-card--placement achievement-card--champion">
+                <h3 class="achievement-card__name">Champion — Basic Statistics</h3>
+                <p class="achievement-card__placement placement-badge placement-badge--champion"><span class="achievement-card__label">Recognition:</span> Champion</p>
+                <p class="achievement-card__project"><span class="achievement-card__label">Institution:</span> Polytechnic University of the Philippines (PUP)</p>
+                <p class="achievement-card__project"><span class="achievement-card__label">Competition:</span> Basic Statistics</p>
+                <p class="achievement-card__description">Won the Basic Statistics competition at PUP, competing against participants from different academic programs.</p>
+                <p class="achievement-card__detail">School competition; participants from different programs competed. Not a hackathon or external competition.</p>
+                <figure class="achievement-card__media">
+                  <button type="button" class="evidence-gallery__item evidence-gallery__item--main lightbox-trigger" data-lightbox-trigger data-lightbox-src="Assets/Project Images/statistics.jpg" data-lightbox-alt="Basic Statistics Champion recognition at Polytechnic University of the Philippines" data-lightbox-caption="Champion — Basic Statistics, Polytechnic University of the Philippines (PUP)" aria-label="View larger Basic Statistics Champion recognition image">
+                    <img class="achievement-card__image" src="Assets/Project Images/statistics.jpg" alt="Basic Statistics Champion recognition at Polytechnic University of the Philippines" width="2048" height="2048" loading="lazy" decoding="async">
+                  </button>
+                </figure>
+              </article>
+            </li>
+
+            <li class="achievements-timeline__item">
+              <article class="achievement-card achievement-card--placement">
+                <h3 class="achievement-card__name">3rd CodeX Inter-Shs Programming Competition</h3>
+                <p class="achievement-card__placement placement-badge placement-badge--top"><span class="achievement-card__label">Placement:</span> Top 10 (individual/team); Lyceum of Alabang achieved 1st Runner-Up as a school.</p>
+                <p class="achievement-card__project"><span class="achievement-card__label">Represented institution:</span> Lyceum of Alabang</p>
+                <ul class="achievement-card__context">
+                  <li>Individual/team representation reached Top 10.</li>
+                  <li>Lyceum of Alabang achieved 1st Runner-Up as a school.</li>
+                </ul>
+                <figure class="achievement-card__media">
+                  <img class="achievement-card__image" src="Assets/Project Images/codex.jpg" alt="CodeX Map&uacute;a competition screenshot; Lyceum of Alabang representation" width="427" height="320" loading="lazy" decoding="async">
+                  <img class="achievement-card__image" src="Assets/Project Images/codex2.jpg" alt="3rd CodeX Inter-Shs Programming Competition screenshot; Lyceum of Alabang representation" width="2000" height="1500" loading="lazy" decoding="async">
+                </figure>
+              </article>
+            </li>
+
+            <li class="achievements-timeline__item">
+              <article class="achievement-card achievement-card--placement">
+                <h3 class="achievement-card__name">15th IT Skills Olympics</h3>
+                <p class="achievement-card__placement placement-badge placement-badge--ninth"><span class="achievement-card__label">Placement:</span> 9th out of 59 participants</p>
+                <p class="achievement-card__project"><span class="achievement-card__label">Project or category:</span> Capture The Flag (CTF)</p>
+                <p class="achievement-card__description">9th place out of 59 participants in the CTF category.</p>
+                <ul class="achievement-card__context">
+                  <li><span class="achievement-card__label">Role:</span> Network Specialist.</li>
+                  <li><span class="achievement-card__label">Institution:</span> University of Makati.</li>
+                </ul>
+                <p class="achievement-card__date"><span class="achievement-card__label">Date:</span> <time datetime="2026-11-04">November 4, 2026</time>.</p>
+                <figure class="achievement-card__media">
+                  <img class="achievement-card__image" src="Assets/Project Images/UMak%20CTF.jpg" alt="Capture The Flag competition screenshot, 15th IT Skills Olympics at University of Makati" width="560" height="314" loading="lazy" decoding="async">
+                  <img class="achievement-card__image" src="Assets/Project Images/UMak%20CTF2.jpg" alt="Capture The Flag competition screenshot 2, 15th IT Skills Olympics at University of Makati" width="2048" height="1536" loading="lazy" decoding="async">
+                </figure>
+              </article>
+            </li>
+
+          </ol>
+        </section>
+
+        <!-- B. Hackathon and Game Jam Participation -->
+        <section class="achievement-group" aria-labelledby="achievements-participation-heading">
+          <header class="achievement-group__header">
+            <p class="achievement-group__eyebrow">Group B</p>
+            <h3 class="achievement-group__title" id="achievements-participation-heading">Hackathon and Game Jam Participation</h3>
+          </header>
+          <ol class="achievement-group__list participation-list">
+
+            <li class="achievements-timeline__item participation-item">
+              <article class="achievement-card achievement-card--participation">
+                <h3 class="achievement-card__name">PayPal AI Hackathon</h3>
+                <p class="achievement-card__project"><span class="achievement-card__label">Project:</span> PayPal Finance Assistant</p>
+                <p class="achievement-card__placement placement-badge placement-badge--participant"><span class="achievement-card__label">Recognition:</span> Participant</p>
+                <p class="achievement-card__description">Participant. </p>
+                <p class="achievement-card__evidence"><a href="https://github.com/Zelycx/PayPal-Hackathon" target="_blank" rel="noopener noreferrer">Project repository</a></p>
+              </article>
+            </li>
+
+            <li class="achievements-timeline__item participation-item">
+              <article class="achievement-card achievement-card--participation">
+                <h3 class="achievement-card__name">Firebase Hybrid AI Hackathon</h3>
+                <p class="achievement-card__project"><span class="achievement-card__label">Project:</span> Overseer</p>
+                <p class="achievement-card__placement placement-badge placement-badge--participant"><span class="achievement-card__label">Recognition:</span> Participant</p>
+                <p class="achievement-card__description">Participant. </p>
+                <p class="achievement-card__evidence"><a href="https://github.com/Zelycx/Overseer" target="_blank" rel="noopener noreferrer">Project repository</a></p>
+              </article>
+            </li>
+
+            <li class="achievements-timeline__item participation-item">
+              <article class="achievement-card achievement-card--participation">
+                <h3 class="achievement-card__name">SikapTala Game Jam</h3>
+                <p class="achievement-card__project"><span class="achievement-card__label">Project:</span> FlashDark</p>
+                <p class="achievement-card__placement placement-badge placement-badge--participant"><span class="achievement-card__label">Recognition:</span> Participant</p>
+                <p class="achievement-card__description">Participated in SikapTala Game Jam with FlashDark, a psychological horror game about a child trapped on an island.</p>
+              </article>
+            </li>
+
+            <li class="achievements-timeline__item participation-item">
+              <article class="achievement-card achievement-card--participation">
+                <h3 class="achievement-card__name">Explicit Game Jam</h3>
+                <p class="achievement-card__project"><span class="achievement-card__label">Project:</span> Stay</p>
+                <p class="achievement-card__placement placement-badge placement-badge--participant"><span class="achievement-card__label">Recognition:</span> Participant</p>
+                <p class="achievement-card__description">Participated in Explicit Game Jam with Stay, a story-driven game exploring longing and hatred.</p>
+                <p class="achievement-card__evidence"><a href="https://vengeance-studios.itch.io/stay" target="_blank" rel="noopener noreferrer">Play Stay</a></p>
+              </article>
+            </li>
+
+          </ol>
+        </section>
+
+        <!-- C. Academic Recognition -->
+        <section class="achievement-group achievement-group--academic" aria-labelledby="achievements-academic-heading">
+          <header class="achievement-group__header">
+            <p class="achievement-group__eyebrow">Group C</p>
+            <h3 class="achievement-group__title" id="achievements-academic-heading">Academic Recognition</h3>
+          </header>
+          <article class="achievement-card achievement-card--academic">
+            <h3 class="achievement-card__name">Academic Recognition</h3>
+            <p class="achievement-card__placement placement-badge placement-badge--academic"><strong>President's Lister &mdash; First-Year GWA: 1.36 (A.Y. 2025&ndash;2026).</strong></p>
+            <p class="achievement-card__detail"><span class="achievement-card__label">Year Level:</span> First Year, BSIT. <span class="achievement-card__label">Academic Year:</span> 2025&ndash;2026.</p>
+          </article>
+          <article class="achievement-card achievement-card--academic">
+            <h3 class="achievement-card__name">TESDA Computer Systems Servicing NC II — Passer</h3>
+            <p class="achievement-card__placement placement-badge placement-badge--academic"><span class="achievement-card__label">Credential:</span> National Certificate II — Passer</p>
+            <p class="achievement-card__project"><span class="achievement-card__label">Issuing organization:</span> TESDA</p>
+            <p class="achievement-card__description">Passed the TESDA National Certificate II qualification for Computer Systems Servicing.</p>
+            <p class="achievement-card__detail"><span class="achievement-card__label">Date issued:</span> <time datetime="2025-01-16">January 16, 2025</time>. <span class="achievement-card__label">Valid until:</span> <time datetime="2030-01-15">January 15, 2030</time>.</p>
+            <figure class="achievement-card__media">
+              <button type="button" class="evidence-gallery__item evidence-gallery__item--main lightbox-trigger" data-lightbox-trigger data-lightbox-src="Assets/Project Images/nc2.png" data-lightbox-alt="TESDA Computer Systems Servicing National Certificate II issued January 16, 2025, valid until January 15, 2030" data-lightbox-caption="TESDA Computer Systems Servicing NC II — Passer" aria-label="View larger TESDA Computer Systems Servicing NC II certificate">
+                <img class="achievement-card__image" src="Assets/Project Images/nc2.png" alt="TESDA Computer Systems Servicing National Certificate II issued January 16, 2025, valid until January 15, 2030" width="2480" height="3509" loading="lazy" decoding="async">
+              </button>
+            </figure>
+          </article>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         CONTACT SECTION
+         Email action and verified profile links.
+    ========================================== -->
+<!-- CONTACT
+     Email action and contact links. Keep id="contact". -->
+    <section class="contact section main-section" id="contact" aria-labelledby="contact-heading">
+      <header class="section__header">
+        <p class="section__eyebrow">Contact</p>
+        <h2 class="section__heading" id="contact-heading">Let's Connect</h2>
+        <p class="section__intro">
+          Let's connect for collaboration, project inquiries, freelance work, or professional opportunities. I'm open to building practical software and intelligent systems with others.
+        </p>
+      </header>
+
+      <div class="contact__grid contact__grid--simple">
+
+        <!-- Single primary contact action. -->
+        <a class="button button--secondary contact__email-action" href="mailto:ezekielmores084@gmail.com">Let's Connect</a>
+
+        <!-- VERIFIED PROFILE LINKS
+             Not shown as a social grid yet. Kept in the HTML, hidden, so icon assets can be added later.
+             Do not remove or change these destinations:
+             GitHub, LinkedIn, Google Developer, Gmail. Keep target="_blank" + rel="noopener noreferrer" on external links. -->
+        <address class="contact__details contact__details--social">
+          <ul class="contact__list contact__list--links contact__icon-links">
+            <li class="contact__item contact__item--github">
+              <a class="contact__link contact__link--icon" href="https://github.com/Zelycx" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+                <img class="contact__icon" src="Assets/Icons/github.ico" alt="" aria-hidden="true" width="24" height="24" loading="lazy" decoding="async">
+                <span class="contact__label">GitHub</span>
+              </a>
+            </li>
+            <li class="contact__item contact__item--linkedin">
+              <a class="contact__link contact__link--icon" href="https://www.linkedin.com/in/john-ezekiel-yorong-680316404/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+                <img class="contact__icon" src="Assets/Icons/linkedin.ico" alt="" aria-hidden="true" width="24" height="24" loading="lazy" decoding="async">
+                <span class="contact__label">LinkedIn</span>
+              </a>
+            </li>
+            <li class="contact__item contact__item--google-developer">
+              <a class="contact__link contact__link--icon" href="https://g.dev/johnezekiel" target="_blank" rel="noopener noreferrer" aria-label="Google Developer profile">
+                <img class="contact__icon" src="Assets/Icons/googledev.ico" alt="" aria-hidden="true" width="24" height="24" loading="lazy" decoding="async">
+                <span class="contact__label">Google Developer</span>
+              </a>
+            </li>
+            <li class="contact__item contact__item--gmail">
+              <a class="contact__link contact__link--icon" href="mailto:ezekielmores084@gmail.com" aria-label="Send email via Gmail">
+                <img class="contact__icon" src="Assets/Icons/gmail.ico" alt="" aria-hidden="true" width="24" height="24" loading="lazy" decoding="async">
+                <span class="contact__label">Gmail</span>
+              </a>
+            </li>
+          </ul>
+        </address>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <dialog class="cv-preview" id="cv-preview" aria-labelledby="cv-preview-title">
+    <div class="cv-preview__panel">
+      <header class="cv-preview__header">
+        <h2 class="cv-preview__title" id="cv-preview-title">Curriculum Vitae</h2>
+        <button class="cv-preview__close" type="button" data-cv-preview-close aria-label="Close CV preview">Close</button>
+      </header>
+      <iframe class="cv-preview__document" data-src="Assets/CV/John_Ezekiel_M_Yorong_CV.pdf#view=FitH" title="John Ezekiel M. Yorong's CV"></iframe>
+      <p class="cv-preview__fallback">If the document does not appear, <a href="Assets/CV/John_Ezekiel_M_Yorong_CV.pdf" download="John_Ezekiel_M_Yorong_CV.pdf">download the CV</a>.</p>
+    </div>
+  </dialog>
+
+  <!-- Shared project detail view. sections.js fills it from the selected project card. -->
+  <dialog class="project-overlay" id="project-overlay" aria-labelledby="project-overlay-title">
+    <div class="project-overlay__panel">
+      <button type="button" class="project-overlay__close" id="project-overlay-close" aria-label="Close project details">×</button>
+      <div class="project-overlay__layout">
+        <div class="project-overlay__media" id="project-overlay-media">
+          <img class="project-overlay__image" id="project-overlay-image" src="" alt="" width="1" height="1">
+        </div>
+        <div class="project-overlay__content">
+          <p class="project-card__category" id="project-overlay-category"></p>
+          <h2 class="project-overlay__title" id="project-overlay-title"></h2>
+          <p class="project-card__description" id="project-overlay-description"></p>
+          <div class="project-overlay__body" id="project-overlay-body"></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Shared accessible image viewer for evidence images with data-lightbox-trigger. -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title" aria-describedby="lightbox-caption">
+    <div class="lightbox__panel">
+      <header class="lightbox__header">
+        <h2 class="lightbox__title" id="lightbox-title">Image preview</h2>
+        <button type="button" class="lightbox__close" id="lightbox-close" aria-label="Close image preview">×</button>
+      </header>
+      <figure class="lightbox__figure">
+        <img class="lightbox__image" id="lightbox-image" src="" alt="" width="1" height="1">
+        <figcaption class="lightbox__caption" id="lightbox-caption" aria-live="polite"></figcaption>
+      </figure>
+      <div class="lightbox__nav" aria-label="Gallery navigation">
+        <button type="button" class="lightbox__nav-button" id="lightbox-prev" aria-label="Previous image">←</button>
+        <span class="lightbox__position" id="lightbox-position" aria-live="polite"></span>
+        <button type="button" class="lightbox__nav-button" id="lightbox-next" aria-label="Next image">→</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ==========================================
+       SITE FOOTER
+       Copyright and footer links.
+  ========================================== -->
+<!-- WEBSITE FOOTER
+     Branding, quick links, social links, copyright, back-to-top. Keep id="site-footer". -->
+  <footer class="site-footer" id="site-footer">
+    <p class="site-footer__copyright">© 2026 John Ezekiel M. Yorong. All rights reserved.</p>
+  </footer>
+</body>
+</html>
